@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CosmicShortcuts — Space &amp; Wormholes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <header class="navbar">
+    <a href="#hero" class="logo">Cosmic<span>Shortcuts</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="#space-basics">Space Basics</a>
+      <a href="#wormholes">Wormholes</a>
+      <a href="#simulator">Simulator</a>
+      <a href="#types">Types</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Astrophysics &amp; General Relativity</p>
+        <h1>Explore Space &amp; the Science of <span>Wormholes</span></h1>
+        <p class="lead">
+          Journey through the fabric of spacetime, discover how gravity bends the universe,
+          and experiment with an interactive wormhole shortcut simulator.
+        </p>
+        <div class="hero-actions">
+          <a href="#simulator" class="btn btn-primary">Launch Simulator</a>
+          <a href="#space-basics" class="btn btn-secondary">Start Learning</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="space-basics" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Chapter 01</p>
+          <h2>Understanding Space &amp; Spacetime</h2>
+          <p>Before we bend the universe, we need to understand what it is made of.</p>
+        </div>
+
+        <div class="card-grid three-col">
+          <article class="card">
+            <div class="card-icon">🌌</div>
+            <h3>The Fabric of Spacetime</h3>
+            <p>
+              Einstein showed that space and time are not separate. They form a single
+              four-dimensional fabric called <strong>spacetime</strong>. Massive objects like
+              stars and black holes curve this fabric, which we experience as gravity.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⚡</div>
+            <h3>The Cosmic Speed Limit</h3>
+            <p>
+              Nothing can travel through space faster than light—about
+              <strong>299,792 km/s</strong>. Even at light speed, reaching the nearest star
+              (Proxima Centauri) takes over 4 years, and crossing our galaxy takes 100,000 years.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🕳️</div>
+            <h3>Gravity &amp; Black Holes</h3>
+            <p>
+              When a massive star collapses, it can pinch spacetime into a region where gravity
+              is so strong that not even light can escape. This extreme curvature is the
+              mathematical birthplace of wormhole theory.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="wormholes" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Chapter 02</p>
+          <h2>What Is a Wormhole?</h2>
+          <p>A theoretical tunnel connecting two distant points in spacetime.</p>
+        </div>
+
+        <div class="split-layout">
+          <div class="info-stack">
+            <div class="info-item">
+              <h3>1. Einstein-Rosen Bridges</h3>
+              <p>
+                In 1935, Albert Einstein and Nathan Rosen used general relativity to show that
+                two black holes could theoretically be connected by a bridge—now called an
+                <strong>Einstein-Rosen bridge</strong> or wormhole.
+              </p>
+            </div>
+            <div class="info-item">
+              <h3>2. Mouths &amp; Throat</h3>
+              <p>
+                A wormhole has two <strong>mouths</strong> (entrances in different parts of the
+                universe) connected by a narrow tunnel called the <strong>throat</strong>.
+                Think of folding a piece of paper so two faraway dots touch, then poking a hole through.
+              </p>
+            </div>
+            <div class="info-item">
+              <h3>3. The Exotic Matter Problem</h3>
+              <p>
+                Normal gravity pulls a wormhole's throat shut before anything can cross. To hold
+                a traversable wormhole open, physics requires <strong>exotic matter</strong>—a
+                hypothetical substance with negative energy density that pushes spacetime outward.
+              </p>
+            </div>
+          </div>
+
+          <aside class="fact-box">
+            <h3>Did You Know?</h3>
+            <p>
+              A wormhole doesn't let you break the speed of light locally. Inside the tunnel,
+              a spaceship still travels slower than light—it just takes a much shorter route
+              through higher-dimensional geometry!
+            </p>
+            <ul class="fact-list">
+              <li><span>Status:</span> Theoretical (not yet observed)</li>
+              <li><span>Predicted by:</span> General Relativity (1935)</li>
+              <li><span>Key ingredient:</span> Negative energy / Exotic matter</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Interactive Lab</p>
+          <h2>Wormhole Shortcut Simulator</h2>
+          <p>
+            Fold spacetime, adjust the wormhole throat, and send a light pulse to compare
+            the normal cosmic route against the wormhole shortcut.
+          </p>
+        </div>
+
+        <div class="simulator-wrapper">
+          <div class="canvas-panel">
+            <canvas id="wormholeCanvas" width="760" height="420"></canvas>
+            <div class="legend">
+              <span><i class="dot dot-normal"></i> Normal Space Route</span>
+              <span><i class="dot dot-wormhole"></i> Wormhole Shortcut</span>
+            </div>
+          </div>
+
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="foldRange">Spacetime Fold: <strong id="foldVal">75%</strong></label>
+              <input id="foldRange" type="range" min="0" max="100" value="75" />
+            </div>
+
+            <div class="control-group">
+              <label for="throatRange">Throat Radius: <strong id="throatVal">28 px</strong></label>
+              <input id="throatRange" type="range" min="10" max="50" value="28" />
+            </div>
+
+            <div class="control-group">
+              <label for="exoticRange">Exotic Matter Stability: <strong id="exoticVal">85%</strong></label>
+              <input id="exoticRange" type="range" min="10" max="100" value="85" />
+            </div>
+
+            <div class="sim-buttons">
+              <button id="pulseBtn" class="btn btn-primary" type="button">Send Light Pulse</button>
+              <button id="resetSimBtn" class="btn btn-secondary" type="button">Reset</button>
+            </div>
+
+            <p id="simStatus" class="sim-status">
+              Throat is stable! Click <strong>Send Light Pulse</strong> to race both paths.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="types" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Chapter 03</p>
+          <h2>Types of Wormholes</h2>
+          <p>Physicists have proposed several distinct wormhole models.</p>
+        </div>
+
+        <div class="card-grid three-col">
+          <article class="card">
+            <span class="badge">Non-Traversable</span>
+            <h3>Schwarzschild Wormhole</h3>
+            <p>
+              The original 1935 solution. It pinches off so fast that not even a single photon
+              can make it from one side to the other before the throat collapses.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-accent">Traversable</span>
+            <h3>Morris-Thorne Wormhole</h3>
+            <p>
+              Proposed in 1988 by Kip Thorne and Mike Morris. Uses exotic matter to keep the
+              throat open and free of deadly tidal forces, allowing safe passage.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge">Microscopic</span>
+            <h3>Quantum Foam Wormholes</h3>
+            <p>
+              At the Planck scale (10⁻³⁵ meters), quantum fluctuations may constantly create
+              and destroy tiny, subatomic wormholes in the fabric of space.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Knowledge Check</p>
+          <h2>Test Your Cosmic Knowledge</h2>
+          <p>See how much you learned about space and wormholes.</p>
+        </div>
+
+        <div class="quiz-card" id="quizContainer">
+          <div class="quiz-progress" id="quizProgress">Question 1 of 4</div>
+          <h3 id="quizQuestion">Loading question...</h3>
+          <div class="quiz-options" id="quizOptions"></div>
+          <p class="quiz-feedback" id="quizFeedback"></p>
+          <div class="quiz-actions">
+            <button id="nextQuestionBtn" class="btn btn-primary" type="button" hidden>Next Question</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>CosmicShortcuts &mdash; Built with HTML, CSS &amp; JavaScript to explore the universe.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
